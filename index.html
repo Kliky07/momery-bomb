@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>مركز الألعاب 🎮</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #000013 0%, #030c25 50%, #0a0e27 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Animated background */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 60px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #6a11cb, #2575fc, #0cebeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(106, 17, 203, 0.5);
+        }
+
+        .header p {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: #0cebeb;
+            text-shadow: 0 0 20px rgba(12, 235, 235, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .game-card {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .game-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.05);
+        }
+
+        .card-inner {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1), rgba(37, 117, 252, 0.1));
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, #6a11cb, #2575fc, #0cebeb) 1;
+            border-radius: 20px;
+            padding: 40px 30px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .game-card:hover .card-inner {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.2), rgba(37, 117, 252, 0.2));
+            box-shadow: 0 0 40px rgba(106, 17, 203, 0.4), 0 0 80px rgba(12, 235, 235, 0.2);
+        }
+
+        .card-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .game-card:hover .card-glow {
+            opacity: 1;
+        }
+
+        .card-glow-1 {
+            background: radial-gradient(circle at 30% 30%, rgba(106, 17, 203, 0.3), transparent);
+        }
+
+        .card-glow-2 {
+            background: radial-gradient(circle at 70% 70%, rgba(12, 235, 235, 0.3), transparent);
+        }
+
+        .game-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .game-card:nth-child(2) .game-icon {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .game-name {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #0cebeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .game-description {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            color: #b0e0e6;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(106, 17, 203, 0.4);
+            font-family: 'Tajawal', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .play-btn:hover {
+            box-shadow: 0 0 50px rgba(106, 17, 203, 0.8), 0 0 100px rgba(37, 117, 252, 0.4);
+            transform: scale(1.1);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .play-btn-2 {
+            background: linear-gradient(135deg, #0cebeb, #2575fc);
+        }
+
+        .play-btn-2:hover {
+            box-shadow: 0 0 50px rgba(12, 235, 235, 0.8), 0 0 100px rgba(37, 117, 252, 0.4);
+        }
+
+        .footer {
+            margin-top: 60px;
+            animation: fadeIn 1.2s ease-out 0.8s both;
+            font-size: 0.95rem;
+            color: #888;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Mobile optimization */
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .header {
+                margin-bottom: 40px;
+            }
+
+            .card-inner {
+                min-height: 300px;
+                padding: 30px 20px;
+            }
+
+            .game-icon {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎮 مركز الألعاب 🎮</h1>
+            <p>اختر لعبتك المفضلة وابدأ باللعب الآن!</p>
+        </div>
+
+        <div class="games-grid">
+            <!-- Game 1: Hide the Bomb -->
+            <div class="game-card">
+                <div class="card-glow card-glow-1"></div>
+                <div class="card-inner">
+                    <div class="game-icon">💣</div>
+                    <h2 class="game-name"> لعبه القنبلة</h2>
+                    <p class="game-description">تحدّ نفسك في لعبة مثيرة وتجنب القنابل! هل تستطيع الوصول إلى أعلى درجة؟</p>
+                    <a href="hide the bomb.html" class="play-btn">ابدأ اللعب 🎯</a>
+                </div>
+            </div>
+
+            <!-- Game 2: Memory Game -->
+            <div class="game-card">
+                <div class="card-glow card-glow-2"></div>
+                <div class="card-inner">
+                    <div class="game-icon">🧠</div>
+                    <h2 class="game-name">لعبة المتشابهات</h2>
+                    <p class="game-description">اختبر ذاكرتك وتذكر الأزواج المتطابقة! لعبة مسلية وتطور تركيزك وذاكرتك</p>
+                    <a href="momery game.html" class="play-btn play-btn-2">ابدأ اللعب 🧩</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+
+        </div>
+    </div>
+
+    <script>
+        // Generate random stars in the background
+        const starsContainer = document.getElementById('stars');
+        function generateStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        generateStars();
+
+        // Add click animation
+        const gameCards = document.querySelectorAll('.game-card');
+        gameCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.classList.contains('play-btn') || e.target.closest('.play-btn')) {
+                    return; // Let the link handle it
+                }
+                const button = this.querySelector('.play-btn');
+                button.click();
+            });
+        });
+    </script>
+</body>
+</html>
